@@ -3,327 +3,1407 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Use AI. Keep the call.</title>
-<meta name="description" content="How to use AI so school, games, videos, and chores move, while you keep fun, money, and publish.">
+<title>AI 101 · Learn AI, prove it, get certified</title>
+<meta name="description" content="A free, plain-English AI course with six short lessons, quizzes, progress tracking, and a guide to real AI certificates from Claude, OpenAI, Google Cloud, Microsoft, and AWS.">
 <style>
   :root {
-    --bg: #101310;
-    --bg2: #181c18;
-    --paper: #f3ecdc;
-    --ink: #161814;
-    --muted: #5c6158;
-    --line: #d9d0bc;
-    --amber: #e59a00;
-    --green: #2f6b45;
-    --bad: #8c3a2f;
-    --card: #fffaf1;
+    --bg: #f6f1e6;
+    --paper: #fffdf8;
+    --ink: #17231c;
+    --muted: #5d6a61;
+    --line: #e1d7c4;
+    --forest: #123326;
+    --forest-2: #1c4a38;
+    --cream: #f8f2e4;
+    --amber: #e9a11a;
+    --amber-dark: #8a5a00;
+    --green: #1f6b46;
+    --green-soft: #e4f2e8;
+    --red: #a23d2d;
+    --red-soft: #fbe9e4;
+    --blue: #2c5d7c;
+    --shadow: 0 10px 30px rgba(23, 35, 28, 0.07);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--paper);
-    font: 18px/1.45 ui-sans-serif, system-ui, sans-serif;
+    color: var(--ink);
+    font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   a { color: inherit; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  header.top {
+  button, input { font: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(12, 34, 25, 0.96);
+    color: var(--cream);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 18px 0 8px;
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #c8c2b2;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 58px;
   }
-  header.top nav { display: flex; gap: 16px; }
-  header.top a { text-decoration: none; }
-  header.top a:hover { color: white; }
-  .hero { padding: 28px 0 18px; }
-  h1 {
-    font-family: Georgia, "Iowan Old Style", serif;
-    font-weight: 500;
-    font-size: clamp(40px, 7vw, 68px);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    margin: 0 0 16px;
-  }
-  .lede { font-size: 20px; max-width: 38rem; color: #e7e1d4; margin: 0 0 22px; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-  .pill {
-    background: var(--amber);
-    color: #1b1400;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
-    font-weight: 700;
-    padding: 10px 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--amber);
+    color: #2b1c00;
+    font: 700 15px/1 Georgia, serif;
+  }
+  .top-links { display: flex; gap: 22px; font-size: 14px; }
+  .top-links a { text-decoration: none; color: #d8d2c0; }
+  .top-links a:hover { color: #fff; }
+  .mini-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #d8d2c0;
+    white-space: nowrap;
+  }
+  .mini-track {
+    width: 92px;
+    height: 7px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.14);
+    overflow: hidden;
+  }
+  .mini-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: var(--amber);
+    transition: width 0.35s ease;
+  }
+  @media (max-width: 820px) { .top-links { display: none; } }
+  @media (max-width: 520px) {
+    .mini-track { width: 54px; }
+    .mini-progress span { display: none; }
+    .brand { font-size: 15px; }
+  }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(1000px 480px at 88% -12%, rgba(233, 161, 26, 0.22), transparent 62%),
+      radial-gradient(700px 420px at -8% 112%, rgba(79, 155, 119, 0.2), transparent 60%),
+      var(--forest);
+    color: var(--cream);
+    padding: 78px 0 72px;
+    overflow: hidden;
+  }
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber-dark);
+  }
+  .hero .eyebrow { color: #f1bd58; }
+  .hero h1 {
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(44px, 7.4vw, 82px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 0 0 22px;
+    max-width: 14ch;
+  }
+  .hero h1 em { color: var(--amber); font-style: italic; }
+  .hero .lede {
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.5;
+    color: #dfe7df;
+    max-width: 39rem;
+    margin: 0 0 30px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 42px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
     border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--amber);
+    color: #241800;
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
   }
-  .pill.ghost {
+  .btn:hover { transform: translateY(-1px); background: #f4b439; }
+  .btn.ghost {
     background: transparent;
-    color: var(--paper);
-    border: 1px solid #3c423c;
+    color: var(--cream);
+    border-color: rgba(255,255,255,0.3);
   }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 700px) {
-    .grid { grid-template-columns: 1fr; }
-    header.top nav { display: none; }
+  .btn.ghost:hover { background: rgba(255,255,255,0.08); }
+  .btn.dark { background: var(--forest); color: var(--cream); }
+  .btn.dark:hover { background: var(--forest-2); }
+  .btn.small { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 760px;
   }
-  .panel {
-    background: var(--card);
-    color: var(--ink);
-    border-radius: 18px;
-    padding: 18px 18px 16px;
+  .hero-fact {
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.055);
+    border-radius: 16px;
+    padding: 14px 16px;
   }
-  .panel h2, .block h2, .paper h2 {
+  .hero-fact b {
+    display: block;
+    font-family: Georgia, serif;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.1;
+    color: #fff;
+  }
+  .hero-fact span { font-size: 13px; color: #bcc9bf; }
+  @media (max-width: 720px) {
+    .hero { padding: 54px 0 52px; }
+    .hero-facts { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Sections */
+  .section { padding: 76px 0 18px; }
+  .section-head { max-width: 760px; margin-bottom: 30px; }
+  .section-head h2, .motto h2 {
     font-family: Georgia, "Iowan Old Style", serif;
     font-weight: 500;
-    letter-spacing: -0.02em;
-    margin: 0 0 8px;
-    font-size: 28px;
+    font-size: clamp(32px, 4.6vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
   }
-  .kicker {
-    font-size: 12px;
+  .section-head p { margin: 0; color: var(--muted); font-size: 18px; }
+  .muted { color: var(--muted); }
+
+  /* Motto band */
+  .motto {
+    margin-top: 26px;
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 26px;
+    padding: 34px 38px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 26px;
+    align-items: center;
+  }
+  .motto .eyebrow { color: #f1bd58; }
+  .motto p { margin: 0; color: #cfdad1; font-size: 17px; }
+  @media (max-width: 760px) { .motto { grid-template-columns: 1fr; padding: 26px 24px; } }
+
+  /* Lesson cards */
+  .lesson {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .lesson-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 26px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #fffdf8, #faf5e9);
+  }
+  .lesson-num {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: var(--forest);
+    color: var(--amber);
+    font: 700 20px/1 Georgia, serif;
+  }
+  .lesson-head .tag {
+    margin: 0 0 3px;
+    font-size: 11px;
+    font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
-    margin: 0 0 6px;
   }
-  .panel ul, .paper ul { margin: 8px 0 0; padding-left: 18px; }
-  .panel li, .paper li { margin: 6px 0; }
-  .mark { color: var(--green); font-weight: 700; }
-  .stop { color: var(--bad); font-weight: 700; }
-  section { padding: 10px 0 22px; }
-  .paper {
-    background: var(--paper);
-    color: var(--ink);
-    border-radius: 22px;
-    padding: 22px 20px;
+  .lesson-head h3 {
+    margin: 0;
+    font: 500 27px/1.15 Georgia, serif;
+    letter-spacing: -0.02em;
   }
-  .jobs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
-  @media (max-width: 700px) { .jobs { grid-template-columns: 1fr 1fr; } }
-  .job {
-    background: white;
-    border-radius: 14px;
-    padding: 12px;
-    min-height: 108px;
+  .lesson-meta { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+  .status {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 99px;
+    padding: 7px 11px;
+    background: #ece5d6;
+    color: #6d6657;
+    white-space: nowrap;
   }
-  .job b { display: block; font-size: 18px; margin-bottom: 4px; }
-  .job span { color: var(--muted); font-size: 15px; }
-  pre {
-    background: #171a17;
-    color: #f3ecdc;
-    border-radius: 14px;
-    padding: 14px 14px 12px;
-    overflow: auto;
-    font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  .status.done { background: var(--green-soft); color: var(--green); }
+  .status.partial { background: #fff2d1; color: #765000; }
+  .lesson-body { padding: 26px; }
+  .lesson-body > p:first-child { margin-top: 0; }
+  .big {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: clamp(21px, 2.4vw, 26px);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    margin: 0 0 22px;
+    max-width: 44rem;
+  }
+  .lesson-body p { margin: 0 0 14px; }
+  .keygrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  @media (max-width: 760px) { .keygrid { grid-template-columns: 1fr; } }
+  .key {
+    background: #f7f1e4;
+    border-radius: 16px;
+    padding: 16px 16px 14px;
+  }
+  .key h4 { margin: 0 0 5px; font-size: 15px; letter-spacing: -0.01em; }
+  .key p { margin: 0; font-size: 15px; color: #425047; line-height: 1.5; }
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box { border-radius: 16px; padding: 16px; font-size: 15px; }
+  .compare-box h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .compare-box p { margin: 0; }
+  .compare-box.bad { background: var(--red-soft); border: 1px solid #f0c8bd; }
+  .compare-box.bad h4 { color: var(--red); }
+  .compare-box.good { background: var(--green-soft); border: 1px solid #c4dfcd; }
+  .compare-box.good h4 { color: var(--green); }
+  .prompt-box {
+    background: #14261e;
+    color: #f4eedf;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin: 18px 0;
+    font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     white-space: pre-wrap;
-    margin: 12px 0;
   }
-  button.copy {
-    background: var(--ink);
-    color: var(--paper);
-    border: 0;
+  .prompt-box .label {
+    display: block;
+    font: 800 11px/1 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f1bd58;
+    margin-bottom: 9px;
+  }
+  .try {
+    border-left: 4px solid var(--amber);
+    padding: 2px 0 2px 16px;
+    margin: 20px 0 4px;
+  }
+  .try h4 { margin: 0 0 4px; font-size: 15px; }
+  .try p { margin: 0; font-size: 15px; color: #3f4d44; }
+
+  /* Quiz */
+  .quiz {
+    margin-top: 24px;
+    background: #f4ecdc;
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .quiz-title {
+    margin: 0 0 4px;
+    font: 500 21px/1.2 Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+  .quiz-note { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+  .q { margin: 0 0 18px; padding: 0; border: 0; }
+  .q legend { font-weight: 700; font-size: 16px; margin-bottom: 9px; padding: 0; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--paper);
+    border: 1.5px solid #e5dac6;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 7px 0;
+    cursor: pointer;
+    font-size: 15px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .opt:hover { border-color: #c9b995; }
+  .opt input { margin: 4px 0 0; accent-color: var(--green); }
+  .opt.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt.wrong { border-color: var(--red); background: var(--red-soft); }
+  .q-feedback {
+    display: none;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 9px 12px;
+    border-radius: 10px;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: var(--green-soft); color: #145333; }
+  .q-feedback.no { background: var(--red-soft); color: #842d1e; }
+  .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
+  .quiz-result { font-size: 14px; font-weight: 700; }
+  .quiz-result.pass { color: var(--green); }
+  .quiz-result.fail { color: var(--red); }
+  .lesson-foot {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 18px;
+    margin-top: 18px;
+    border-top: 1px dashed var(--line);
+  }
+  .mark-btn {
+    border: 1.5px solid var(--forest);
+    background: transparent;
+    color: var(--forest);
     border-radius: 999px;
-    padding: 8px 12px;
+    padding: 10px 18px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .mark-btn:hover { background: #edf3ec; }
+  .mark-btn.on { background: var(--forest); color: var(--cream); }
+  @media (max-width: 620px) {
+    .lesson-head { grid-template-columns: auto 1fr; padding: 18px; gap: 12px; }
+    .status { grid-column: 2; justify-self: start; }
+    .lesson-body { padding: 20px 18px; }
+  }
+
+  /* Certificates */
+  .cert-section {
+    margin-top: 66px;
+    background: #fffdf8;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 68px 0 58px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+  .filter-btn {
+    border: 1.5px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
-  button.copy.done { background: var(--green); }
-  .cards { display: grid; gap: 10px; }
-  .card {
-    display: grid;
-    grid-template-columns: 120px 1fr 1fr;
-    gap: 10px;
-    background: white;
-    border-radius: 14px;
-    padding: 12px;
+  .filter-btn.active { background: var(--forest); border-color: var(--forest); color: var(--cream); }
+  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 820px) { .cert-grid { grid-template-columns: 1fr; } }
+  .cert {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(23,35,28,0.04);
   }
-  @media (max-width: 700px) { .card { grid-template-columns: 1fr; } }
-  .card b { font-size: 16px; }
-  .card p { margin: 0; font-size: 15px; }
-  .tag { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .day { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  @media (max-width: 700px) { .day { grid-template-columns: 1fr; } }
-  .step { background: var(--bg2); border-radius: 16px; padding: 14px; }
-  .step em { font-style: normal; color: var(--amber); font-weight: 800; }
-  footer { color: #9a9588; font-size: 14px; padding: 8px 0 40px; }
+  .cert.hidden { display: none; }
+  .cert-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .org { font-size: 12px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+  .badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 99px;
+    padding: 5px 9px;
+  }
+  .badge.free { background: var(--green-soft); color: var(--green); }
+  .badge.paid { background: #fff0d2; color: #7a5200; }
+  .badge.soon { background: #e8eef2; color: var(--blue); }
+  .cert h3 { margin: 0 0 8px; font: 500 24px/1.18 Georgia, serif; letter-spacing: -0.015em; }
+  .cert > p { margin: 0 0 12px; color: #3f4d44; font-size: 15px; }
+  .cert ul { margin: 0 0 16px; padding: 0; list-style: none; font-size: 14px; color: #425047; }
+  .cert li { padding: 6px 0; border-top: 1px dashed #e4dac7; }
+  .cert li b { color: var(--ink); }
+  .cert a.official {
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .cert a.official:hover { color: var(--forest); }
+  .fineprint { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 18px 0 0; }
+  .pick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0 0 28px;
+  }
+  @media (max-width: 820px) { .pick-grid { grid-template-columns: 1fr; } }
+  .pick {
+    background: #f6f0e3;
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .pick h3 { margin: 0 0 5px; font-size: 15px; }
+  .pick p { margin: 0; font-size: 14px; color: #445249; line-height: 1.5; }
+
+  /* Record */
+  .record-wrap { padding: 62px 0 80px; }
+  .record {
+    background:
+      radial-gradient(500px 260px at 100% 0%, rgba(233,161,26,0.16), transparent 60%),
+      var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 34px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .record.complete { border: 2px solid var(--green); }
+  .record-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: start; }
+  @media (max-width: 820px) { .record-grid { grid-template-columns: 1fr; } .record { padding: 24px; } }
+  .record h2 { margin: 0 0 8px; font: 500 clamp(30px, 4vw, 42px)/1.08 Georgia, serif; letter-spacing: -0.03em; }
+  .record p { margin: 0 0 14px; color: var(--muted); }
+  .record-progress {
+    height: 12px;
+    border-radius: 99px;
+    background: #ebe2d1;
+    overflow: hidden;
+    margin: 4px 0 20px;
+  }
+  .record-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--green), #3e9c6c);
+    transition: width 0.35s ease;
+  }
+  .record-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .stat { background: #f5eee0; border-radius: 14px; padding: 12px 14px; }
+  .stat b { display: block; font: 600 25px/1.1 Georgia, serif; }
+  .stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; }
+  .name-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; }
+  .name-row label { font-size: 14px; font-weight: 700; }
+  .name-row input {
+    flex: 1;
+    min-width: 180px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 9px 12px;
+    color: var(--ink);
+  }
+  .record-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .reset-btn {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 8px 4px;
+  }
+  .seal {
+    border: 1.5px dashed #cdbf9f;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    background: rgba(255,255,255,0.55);
+  }
+  .seal-mark {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--forest);
+    color: var(--amber);
+    font: 700 30px/1 Georgia, serif;
+    opacity: 0.45;
+  }
+  .record.complete .seal-mark { opacity: 1; }
+  .seal b { display: block; font: 500 21px/1.2 Georgia, serif; margin-bottom: 5px; }
+  .seal span { font-size: 13px; color: var(--muted); }
+  .seal small { display: block; margin-top: 10px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8b8270; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0 44px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .foot-inner a { color: var(--green); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media print {
+    body { background: #fff; }
+    body * { visibility: hidden; }
+    #record, #record * { visibility: visible; }
+    #record {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      box-shadow: none;
+      border: 2px solid #1f6b46;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .record-actions, .reset-btn, .name-row { display: none !important; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div>AI desk</div>
-    <nav>
-      <a href="#rule">The rule</a>
-      <a href="#say">What to say</a>
-      <a href="#day">Your day</a>
-      <a href="#life">Life</a>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark">A+</span> AI 101 · AI desk</a>
+    <nav class="top-links" aria-label="Page sections">
+      <a href="#course">Course</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#record">Your record</a>
     </nav>
-  </header>
-
-  <section class="hero">
-    <h1>AI does the repeat work. You keep the call.</h1>
-    <p class="lede">Use it on school, Roblox, videos, ads, and chores. It drafts, looks things up, checks, and repeats. You still decide fun, money, and publish.</p>
-    <div class="row">
-      <a class="pill" href="#say">Copy the prompt</a>
-      <a class="pill ghost" href="#life">See the day</a>
+    <div class="mini-progress" aria-label="Course progress">
+      <div class="mini-track"><div class="mini-fill" id="mini-fill"></div></div>
+      <strong id="mini-pct">0%</strong>
+      <span>done</span>
     </div>
-    <div class="grid">
-      <div class="panel">
-        <p class="kicker">Hand this over</p>
-        <ul>
-          <li>A list of ideas from notes you already have</li>
-          <li>One bug, one draft fix, one test</li>
-          <li>A playtest checklist a script can run</li>
-          <li>Three ads, left paused</li>
-          <li>A homework quiz, a packed tomorrow list</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <p class="kicker">Keep this</p>
-        <ul>
-          <li><span class="mark">Fun.</span> Play the first minute yourself.</li>
-          <li><span class="mark">Money.</span> Ads stay off until you turn them on.</li>
-          <li><span class="mark">Publish.</span> You hit go, send, or pay.</li>
-          <li><span class="stop">No proof, no done.</span> A file, a number, or a test.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="rule">
-    <div class="paper">
-      <p class="kicker">The rule that beats most people</p>
-      <h2>Most people ask once and trust the tone. You ask for proof.</h2>
-      <div class="jobs">
-        <div class="job"><b>1. Draft</b><span>Write the fix, the hook, the ad, the list.</span></div>
-        <div class="job"><b>2. Look up</b><span>Read the real file or page you give it.</span></div>
-        <div class="job"><b>3. Check</b><span>Run the test. Name what failed.</span></div>
-        <div class="job"><b>4. Repeat</b><span>Same job tomorrow. One line in the log.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="say">
-    <h2 style="font-family: Georgia, serif; font-weight: 500; font-size: 36px; letter-spacing: -0.03em; margin: 0 0 8px;">What to say</h2>
-    <p class="lede">Fill the blanks. One job. Real stuff. No publish.</p>
-    <pre id="base">Job: &lt;one job&gt;
-Stuff: &lt;the real error, notes, or page&gt;
-Do: draft only. Do not publish, pay, or send.
-Done when: you show proof (a file, a number, or a test).
-I will check: &lt;fun, money, or send&gt;</pre>
-    <button class="copy" data-copy="base">Copy the blank</button>
-
-    <div class="paper" style="margin-top: 16px;">
-      <p class="kicker">Bug</p>
-      <pre id="bug">Job: draft one fix for this error.
-Stuff: Players fall through the floor at spawn. Error: [paste]. Script: [paste].
-Do: one fix only. Do not publish.
-Done when: you name the one playtest that proves the floor holds.
-I will check: I play that spawn once.</pre>
-      <button class="copy" data-copy="bug">Copy bug prompt</button>
-
-      <p class="kicker" style="margin-top: 18px;">Ideas</p>
-      <pre id="ideas">Job: give me 5 game twists.
-Stuff: [paste the chart note or last game].
-Do: score each one. Already popular? Can I test it today? Can a kid say it in one line?
-Done when: you rank them and kill the weak ones.
-I will check: I circle one.</pre>
-      <button class="copy" data-copy="ideas">Copy idea prompt</button>
-
-      <p class="kicker" style="margin-top: 18px;">Ads</p>
-      <pre id="ads">Job: write 3 ads.
-Stuff: [who it is for, the offer, the one fact that is true].
-Do: leave them paused. Do not turn spend on. Do not edit a live winner.
-Done when: each ad has a headline and a first line.
-I will check: I pick one. It stays off until I say on.</pre>
-      <button class="copy" data-copy="ads">Copy ad prompt</button>
-
-      <p class="kicker" style="margin-top: 18px;">School</p>
-      <pre id="school">Job: quiz me on this.
-Stuff: [paste the notes or the page].
-Do: one question at a time. After I answer, say right or wrong and the line I missed.
-Done when: we finish 8 questions.
-I will check: I write the final answer myself.</pre>
-      <button class="copy" data-copy="school">Copy school prompt</button>
-    </div>
-  </section>
-
-  <section id="day">
-    <h2 style="font-family: Georgia, serif; font-weight: 500; font-size: 36px; letter-spacing: -0.03em;">About 20 minutes</h2>
-    <div class="day">
-      <div class="step"><em>3 min.</em><p>AI brings 5 options from notes you already have. You circle one.</p></div>
-      <div class="step"><em>AI works.</em><p>It writes the draft and the check. You do not type the code or the ad.</p></div>
-      <div class="step"><em>5 min.</em><p>You play the first minute, or you say the ad stays off. Then one log line.</p></div>
-    </div>
-  </section>
-
-  <section id="life">
-    <div class="paper">
-      <p class="kicker">Everyday life</p>
-      <h2>Same split, every area.</h2>
-      <div class="cards">
-        <div class="card">
-          <b>School</b>
-          <p><span class="tag">AI</span><br>Quiz, outline, find the hole in your answer.</p>
-          <p><span class="tag">You</span><br>The words you turn in.</p>
-        </div>
-        <div class="card">
-          <b>Roblox</b>
-          <p><span class="tag">AI</span><br>Ideas, one bug fix, a checklist playtest.</p>
-          <p><span class="tag">You</span><br>Is the first minute fun. Then publish.</p>
-        </div>
-        <div class="card">
-          <b>Videos</b>
-          <p><span class="tag">AI</span><br>Hook line, shot list, caption words.</p>
-          <p><span class="tag">You</span><br>Yes before a render or an upload.</p>
-        </div>
-        <div class="card">
-          <b>Ads</b>
-          <p><span class="tag">AI</span><br>Three versions, paused.</p>
-          <p><span class="tag">You</span><br>Spend. Off around $90 if it did not pay.</p>
-        </div>
-        <div class="card">
-          <b>Chores</b>
-          <p><span class="tag">AI</span><br>Tomorrow list, a message draft, a packed bag list.</p>
-          <p><span class="tag">You</span><br>Send it. Passwords stay yours.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="panel">
-      <p class="kicker">Never hand these over</p>
-      <ul>
-        <li>Passwords, payments, and turning an ad on</li>
-        <li>Hitting publish or sending a message to a real person</li>
-        <li>Calling a game fun before you play it</li>
-        <li>A pile of ten fixes in one go</li>
-      </ul>
-    </div>
-  </section>
-
-  <footer>One job. Real notes. Proof. You keep fun, money, and publish.</footer>
+  </div>
 </div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">A real, plain-English AI course · free</p>
+    <h1>Learn AI. <em>Prove it.</em> Get certified.</h1>
+    <p class="lede">A six-lesson course that takes you from "what is AI?" to using it safely for school, code, videos, and business. Then know exactly which AI certificates are real, which are free, and which ones are worth your time.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#course">Start lesson 1</a>
+      <a class="btn ghost" href="#certificates">See certificate paths</a>
+    </div>
+    <div class="hero-facts">
+      <div class="hero-fact"><b>6</b><span>short lessons</span></div>
+      <div class="hero-fact"><b>18</b><span>quiz questions</span></div>
+      <div class="hero-fact"><b>5</b><span>providers covered</span></div>
+      <div class="hero-fact"><b>$0</b><span>to take this course</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="motto">
+      <div>
+        <p class="eyebrow">The rule that beats most people</p>
+        <h2>AI does the repeat work. You keep the call.</h2>
+      </div>
+      <p>AI can draft, explain, check, and repeat. You still decide what is true, what is kind, what gets sent, and what gets paid. This course teaches both halves: using AI well and staying in charge.</p>
+    </div>
+  </div>
+
+  <section class="section" id="course">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The course</p>
+        <h2>Six lessons. Plain words. Real practice.</h2>
+        <p>Read a lesson, try the prompt, then pass the 3-question quiz. Your progress saves in this browser. No account, no email, no cost.</p>
+      </div>
+
+      <div id="lessons">
+
+        <article class="lesson" id="lesson-1" data-module="1">
+          <header class="lesson-head">
+            <div class="lesson-num">01</div>
+            <div>
+              <p class="tag">Foundation</p>
+              <h3>What AI actually is</h3>
+              <p class="lesson-meta">About 7 minutes · one quiz</p>
+            </div>
+            <span class="status" data-status="1">Not started</span>
+          </header>
+          <div class="lesson-body">
+            <p class="big">AI is a pattern machine. It does not "know" things the way you do. It learned from lots of text and data, and it predicts what is likely to come next.</p>
+            <div class="keygrid">
+              <div class="key"><h4>It predicts words</h4><p>A large language model (LLM) like Claude or ChatGPT produces one small piece of text at a time, choosing what fits the pattern so far.</p></div>
+              <div class="key"><h4>It can sound sure and be wrong</h4><p>Clear sentences are easy for AI to make. True sentences need checking. This is often called a "hallucination": a confident answer that is made up.</p></div>
+              <div class="key"><h4>It only sees context</h4><p>AI works from what is in the chat, files, or pages you give it. If you leave out the real details, it guesses. Give it the real notes and the real error.</p></div>
+            </div>
+            <p>Think of AI as a very fast helper who read a lot of books but never sat in your class, played your game, or saw your bank account. It can still be useful. You just have to give it the facts and check the result.</p>
+            <div class="try">
+              <h4>Try it now</h4>
+              <p>Ask any AI: "Explain what a large language model is in 3 sentences for a high school student. Then name one thing you might get wrong."</p>
+            </div>
+            <div class="quiz" data-quiz="1"></div>
+            <div class="lesson-foot">
+              <button class="mark-btn" data-done="1" type="button">Mark lesson done</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="lesson-2" data-module="2">
+          <header class="lesson-head">
+            <div class="lesson-num">02</div>
+            <div>
+              <p class="tag">Skill</p>
+              <h3>Give clear instructions</h3>
+              <p class="lesson-meta">About 8 minutes · one quiz</p>
+            </div>
+            <span class="status" data-status="2">Not started</span>
+          </header>
+          <div class="lesson-body">
+            <p class="big">A good prompt is just a clear request. You do not need magic words. You need to say what you want, who it is for, and what "done" looks like.</p>
+            <div class="keygrid">
+              <div class="key"><h4>1. Goal</h4><p>What are you making? "Write 5 quiz questions." "Find the bug." "Plan a video."</p></div>
+              <div class="key"><h4>2. Context</h4><p>Paste the real notes, the real error, the real audience. Real details beat vague descriptions.</p></div>
+              <div class="key"><h4>3. Format and limits</h4><p>Say how long, what style, and what not to do. "One page." "No jargon." "Draft only."</p></div>
+            </div>
+            <div class="compare">
+              <div class="compare-box bad">
+                <h4>Weak prompt</h4>
+                <p>"Help me with my history homework."</p>
+              </div>
+              <div class="compare-box good">
+                <h4>Strong prompt</h4>
+                <p>"I'm studying the causes of World War I. Using only the notes I pasted below, ask me one question at a time. After I answer, tell me what I got right and what I missed. Don't give me the answer until I try."</p>
+              </div>
+            </div>
+            <p><strong>When the answer is off, do not start over.</strong> Say what is wrong and ask for a fix: "Shorter." "More casual." "Use this rubric." "Show me only the changed paragraph." Good results usually come from one or two follow-ups.</p>
+            <div class="prompt-box"><span class="label">Copy this starter</span>Job: &lt;one thing you want&gt;
+Stuff: &lt;the real notes, error, or page&gt;
+Do: draft only. Do not send, publish, or pay.
+Done when: &lt;what proof or result you need&gt;
+I will check: &lt;what you will review yourself&gt;</div>
+            <div class="try">
+              <h4>Try it now</h4>
+              <p>Take something you actually need this week, fill in the starter above, and run it. Then ask for one improvement instead of accepting the first draft.</p>
+            </div>
+            <div class="quiz" data-quiz="2"></div>
+            <div class="lesson-foot">
+              <button class="mark-btn" data-done="2" type="button">Mark lesson done</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="lesson-3" data-module="3">
+          <header class="lesson-head">
+            <div class="lesson-num">03</div>
+            <div>
+              <p class="tag">Good habit</p>
+              <h3>Check before you trust</h3>
+              <p class="lesson-meta">About 7 minutes · one quiz</p>
+            </div>
+            <span class="status" data-status="3">Not started</span>
+          </header>
+          <div class="lesson-body">
+            <p class="big">No proof, no done. The fastest way to look smart is to check. The fastest way to get caught is to repeat a confident guess.</p>
+            <p>AI is great at sounding finished. That does not mean it is right. Names, dates, numbers, quotes, laws, health claims, and links are where mistakes hide. AI can even invent a book or a source that does not exist.</p>
+            <div class="keygrid">
+              <div class="key"><h4>Check facts</h4><p>If AI names a source, open the real source. If it gives a number, find where the number came from.</p></div>
+              <div class="key"><h4>Test code</h4><p>Run the code. Read the error. A fix is not real until the test or playtest passes.</p></div>
+              <div class="key"><h4>Check your work</h4><p>For school, follow your teacher's AI rules. You still need to understand and write the final answer yourself.</p></div>
+            </div>
+            <p>A useful follow-up: <em>"Which parts of this answer are uncertain or could be wrong? What should I check first?"</em> That turns AI into a study partner instead of a truth machine.</p>
+            <div class="try">
+              <h4>Try it now</h4>
+              <p>Ask AI for three facts about a topic you know well. See which ones are right. Then ask it to show where each fact comes from.</p>
+            </div>
+            <div class="quiz" data-quiz="3"></div>
+            <div class="lesson-foot">
+              <button class="mark-btn" data-done="3" type="button">Mark lesson done</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="lesson-4" data-module="4">
+          <header class="lesson-head">
+            <div class="lesson-num">04</div>
+            <div>
+              <p class="tag">Everyday use</p>
+              <h3>AI for school and daily life</h3>
+              <p class="lesson-meta">About 8 minutes · one quiz</p>
+            </div>
+            <span class="status" data-status="4">Not started</span>
+          </header>
+          <div class="lesson-body">
+            <p class="big">Use AI where it saves you time without taking away the learning. Practice quizzes, clear explanations, and first drafts are strong. Copy-paste and autopilot are weak.</p>
+            <div class="keygrid">
+              <div class="key"><h4>Study better</h4><p>Paste your notes and ask for one quiz question at a time. When you miss one, ask for a simpler explanation and try a new question on the same idea.</p></div>
+              <div class="key"><h4>Plan the day</h4><p>Give AI your real list, time limits, and priorities. Ask for a simple order. You still pick what actually matters.</p></div>
+              <div class="key"><h4>Draft the boring stuff</h4><p>Emails, checklists, project outlines, and summaries are good first drafts. Read before you send, and keep private details out.</p></div>
+            </div>
+            <div class="prompt-box"><span class="label">Study prompt that works</span>Job: quiz me on these notes.
+Stuff: [paste the notes for one topic].
+Do: one question at a time. After I answer, tell me right or wrong and the exact line I missed. Do not give me the answer before I try.
+Done when: we finish 8 questions.
+I will check: I can explain each answer in my own words before the real test.</div>
+            <p>When you can explain an idea in your own words, you know it. If you can only copy AI's explanation, you do not know it yet.</p>
+            <div class="try">
+              <h4>Try it now</h4>
+              <p>Pick one subject you have a test or quiz coming up for. Run the study prompt above for 5 questions. Write down the two things you missed.</p>
+            </div>
+            <div class="quiz" data-quiz="4"></div>
+            <div class="lesson-foot">
+              <button class="mark-btn" data-done="4" type="button">Mark lesson done</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="lesson-5" data-module="5">
+          <header class="lesson-head">
+            <div class="lesson-num">05</div>
+            <div>
+              <p class="tag">Build &amp; automate</p>
+              <h3>Build, automate, and stay in charge</h3>
+              <p class="lesson-meta">About 9 minutes · one quiz</p>
+            </div>
+            <span class="status" data-status="5">Not started</span>
+          </header>
+          <div class="lesson-body">
+            <p class="big">Automation is a repeated job broken into clear steps. If you can describe the steps and the check, AI can help you build it.</p>
+            <p>Start small. Pick one job you repeat, like organizing notes, naming files, writing a video outline, testing a game bug, or drafting ad versions. Ask AI to write the steps, then test them on real input. Only trust the automation after it passes the check twice.</p>
+            <div class="keygrid">
+              <div class="key"><h4>Workflow</h4><p>Input → steps → output → check. Example: paste notes → make 5 flashcards → check each card against the notes.</p></div>
+              <div class="key"><h4>Agent</h4><p>A tool that plans and takes several steps. Useful, but it can go off track. Give it limits, and require your approval before anything leaves your hands.</p></div>
+              <div class="key"><h4>Build with AI</h4><p>For code or game fixes, ask for one change at a time, run it, and keep the proof. One working fix beats ten untested ones.</p></div>
+            </div>
+            <div class="compare">
+              <div class="compare-box good">
+                <h4>Let AI do</h4>
+                <p>Draft three email versions. Find the likely cause of an error. Make a checklist. Summarize your own notes. Suggest names for a project.</p>
+              </div>
+              <div class="compare-box bad">
+                <h4>Keep for yourself</h4>
+                <p>Turning on ads or spending money. Publishing or sending to a real person. Sharing passwords. Deciding something is fun or finished.</p>
+              </div>
+            </div>
+            <p>Remember the motto: AI does the repeat work, you keep the call. Ads stay paused until you turn them on. Messages wait for your review. Money stays in your hands.</p>
+            <div class="try">
+              <h4>Try it now</h4>
+              <p>Write down one job you do at least three times a week. Ask AI: "Turn this into 4 simple steps with one check at the end. Ask me for anything missing before you start."</p>
+            </div>
+            <div class="quiz" data-quiz="5"></div>
+            <div class="lesson-foot">
+              <button class="mark-btn" data-done="5" type="button">Mark lesson done</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="lesson-6" data-module="6">
+          <header class="lesson-head">
+            <div class="lesson-num">06</div>
+            <div>
+              <p class="tag">Trust &amp; credit</p>
+              <h3>Stay safe, be honest, earn proof</h3>
+              <p class="lesson-meta">About 8 minutes · one quiz</p>
+            </div>
+            <span class="status" data-status="6">Not started</span>
+          </header>
+          <div class="lesson-body">
+            <p class="big">AI is a tool, not a friend who keeps secrets. Protect your private info, follow the rules where you learn or work, and earn credentials the honest way.</p>
+            <div class="keygrid">
+              <div class="key"><h4>Never paste secrets</h4><p>No passwords, bank or card numbers, government IDs, private messages, or other people's personal data. Once it leaves your hands, you cannot take it back.</p></div>
+              <div class="key"><h4>Be honest about help</h4><p>Follow your school's rules on AI. Do not turn in AI work as entirely your own when the rules forbid it. Cite sources and show your own thinking.</p></div>
+              <div class="key"><h4>Check for bias</h4><p>AI learns from human data, so it can repeat unfair patterns. Ask who is missing or stereotyped before you trust a summary or a decision.</p></div>
+            </div>
+            <p>Now the part that gets you rewarded: certificates. Three words get mixed up a lot.</p>
+            <div class="keygrid">
+              <div class="key"><h4>Completion badge</h4><p>Shows you finished a course and passed its quiz. Often free. Great first proof.</p></div>
+              <div class="key"><h4>Certificate of completion</h4><p>Shows you finished a whole pathway of courses. Still not a formal certification.</p></div>
+              <div class="key"><h4>Certification</h4><p>A formal, usually paid and proctored exam. Rules and age limits apply. Check the official page before paying.</p></div>
+            </div>
+            <p>Start free. Free badges from Claude Academy and OpenAI Academy already show effort. A paid exam only makes sense when you know the rules, you are old enough (or have the right parent or guardian permission), and the credential helps a goal.</p>
+            <div class="try">
+              <h4>Try it now</h4>
+              <p>Scroll to the <a href="#certificates">certificate section</a>. Pick one free course to start this week and one exam to keep in mind for later. Check its official page for current price and age rules.</p>
+            </div>
+            <div class="quiz" data-quiz="6"></div>
+            <div class="lesson-foot">
+              <button class="mark-btn" data-done="6" type="button">Mark lesson done</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cert-section" id="certificates">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Certificate directory</p>
+        <h2>Real AI certificates and badges. No fake ones.</h2>
+        <p>These are official paths from Anthropic (Claude), OpenAI, Google Cloud, Microsoft, and AWS. Prices and rules change, so open the official page before you sign up or pay anything.</p>
+      </div>
+
+      <div class="pick-grid">
+        <div class="pick">
+          <h3>Start here, for free</h3>
+          <p>Claude Academy and OpenAI Academy give free courses with completion badges or certificates. Good proof when you are in high school.</p>
+        </div>
+        <div class="pick">
+          <h3>Best first paid exam</h3>
+          <p>Google Cloud Generative AI Leader, AWS Certified AI Practitioner, or Microsoft AI-901. All are beginner level and about $99–$100 in the US.</p>
+        </div>
+        <div class="pick">
+          <h3>Know before you pay</h3>
+          <p>Claude certification exams are only for people at partner organizations (18+). OpenAI Certified is invite-only through some school or work plans.</p>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter certificates">
+        <button class="filter-btn active" data-filter="all" type="button">All paths</button>
+        <button class="filter-btn" data-filter="free" type="button">Free</button>
+        <button class="filter-btn" data-filter="paid" type="button">Paid exam</button>
+      </div>
+
+      <div class="cert-grid">
+        <article class="cert" data-type="free">
+          <div class="cert-top"><span class="badge free">Free</span><span class="org">Anthropic · Claude Academy</span></div>
+          <h3>Claude Academy completion badges</h3>
+          <p>Free courses on Claude and AI. Pass a course quiz and earn a completion badge you can share. A good first win.</p>
+          <ul>
+            <li><b>Cost:</b> Free</li>
+            <li><b>Good start:</b> Claude 101 (13 lessons, about 2.5 hours, 1 quiz)</li>
+            <li><b>Also try:</b> Claude Code 101 (12 lessons, about 1.5 hours)</li>
+            <li><b>Note:</b> A badge is not the paid Claude certification.</li>
+          </ul>
+          <a class="official" href="https://academy.claude.com/courses" target="_blank" rel="noopener">Official Claude Academy courses ↗</a>
+        </article>
+
+        <article class="cert" data-type="free">
+          <div class="cert-top"><span class="badge free">Free</span><span class="org">OpenAI · OpenAI Academy</span></div>
+          <h3>OpenAI Academy badges &amp; pathway certificates</h3>
+          <p>Free self-paced courses. Pass course assessments (80% or higher) for badges. Finish every course in a pathway to earn a certificate of completion.</p>
+          <ul>
+            <li><b>Cost:</b> Free with a ChatGPT account</li>
+            <li><b>Pathways:</b> Foundations, Codex, and API</li>
+            <li><b>Good start:</b> AI Foundations</li>
+            <li><b>Note:</b> OpenAI says these are not formal certifications.</li>
+          </ul>
+          <a class="official" href="https://academy.openai.com/" target="_blank" rel="noopener">Official OpenAI Academy ↗</a>
+        </article>
+
+        <article class="cert" data-type="paid">
+          <div class="cert-top"><span class="badge paid">Paid exam</span><span class="org">Google Cloud</span></div>
+          <h3>Generative AI Leader certification</h3>
+          <p>Beginner-friendly certification with no prerequisites. Covers generative AI basics, Google Cloud's AI tools, and how to use them at work.</p>
+          <ul>
+            <li><b>Cost:</b> $99 USD plus tax where applicable</li>
+            <li><b>Exam:</b> 90 minutes, 50–60 multiple-choice questions</li>
+            <li><b>Format:</b> Online proctored or test center</li>
+            <li><b>Prep:</b> Free learning path on Google Skills (about 7–8 hours)</li>
+          </ul>
+          <a class="official" href="https://cloud.google.com/learn/certification/generative-ai-leader" target="_blank" rel="noopener">Official Google Cloud certification page ↗</a>
+        </article>
+
+        <article class="cert" data-type="paid">
+          <div class="cert-top"><span class="badge paid">Paid exam</span><span class="org">Amazon Web Services</span></div>
+          <h3>AWS Certified AI Practitioner</h3>
+          <p>Foundational certification that shows you understand AI, machine learning, and generative AI concepts on AWS. No hands-on coding required.</p>
+          <ul>
+            <li><b>Cost:</b> $100 USD</li>
+            <li><b>Exam:</b> 90 minutes, 65 questions</li>
+            <li><b>Format:</b> Pearson VUE test center or online proctored</li>
+            <li><b>Valid for:</b> 3 years</li>
+          </ul>
+          <a class="official" href="https://aws.amazon.com/certification/certified-ai-practitioner/" target="_blank" rel="noopener">Official AWS certification page ↗</a>
+        </article>
+
+        <article class="cert" data-type="paid">
+          <div class="cert-top"><span class="badge paid">Paid exam</span><span class="org">Microsoft</span></div>
+          <h3>Azure AI Fundamentals (AI-901)</h3>
+          <p>Microsoft's updated entry-level AI certification. It replaced the older AI-900 exam, which retired on June 30, 2026. Expect basic AI concepts and introductory Python.</p>
+          <ul>
+            <li><b>Cost:</b> $99 USD in the US (varies by country)</li>
+            <li><b>Exam:</b> AI-901, about 45 minutes</li>
+            <li><b>Format:</b> Pearson VUE</li>
+            <li><b>Note:</b> Register for AI-901, not the retired AI-900.</li>
+          </ul>
+          <a class="official" href="https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/" target="_blank" rel="noopener">Official Microsoft AI-901 page ↗</a>
+        </article>
+
+        <article class="cert" data-type="paid">
+          <div class="cert-top"><span class="badge paid">Paid exam</span><span class="org">Anthropic · Claude</span></div>
+          <h3>Claude certifications</h3>
+          <p>Five proctored Claude credentials, from Associate to Architect. These are separate from Claude Academy badges and only open to people who work at organizations in the Claude Partner Network.</p>
+          <ul>
+            <li><b>Eligibility:</b> Employees of Claude Partner Network organizations, age 18+</li>
+            <li><b>Cost:</b> $99–$175 USD per exam</li>
+            <li><b>Exams:</b> Five levels, proctored by Pearson VUE / Credly badge</li>
+            <li><b>If not eligible:</b> Take the free Claude Academy courses instead.</li>
+          </ul>
+          <a class="official" href="https://anthropic-partners.skilljar.com/page/certification-eligibility" target="_blank" rel="noopener">Official Claude certification eligibility page ↗</a>
+        </article>
+
+        <article class="cert" data-type="paid">
+          <div class="cert-top"><span class="badge soon">Restricted access</span><span class="org">OpenAI</span></div>
+          <h3>OpenAI Certified (OpenAI Certification)</h3>
+          <p>OpenAI's formal credential program runs through Coursera inside ChatGPT. Right now it is offered on an invite-only basis to ChatGPT Enterprise and Edu workspaces.</p>
+          <ul>
+            <li><b>Access:</b> Invite-only for eligible school or work workspaces</li>
+            <li><b>Courses:</b> AI Foundations and more certification courses</li>
+            <li><b>If you do not have access:</b> Use the free OpenAI Academy instead.</li>
+          </ul>
+          <a class="official" href="https://help.openai.com/en/articles/20001151-openai-certified-app" target="_blank" rel="noopener">Official OpenAI Certified help page ↗</a>
+        </article>
+      </div>
+
+      <p class="fineprint">Details checked on official provider pages on December 25, 2026. Prices are in US dollars and can change. Claude certification requires an email from a partner organization and is 18+. Many paid exams have age rules for minors, so check with the provider and a parent or guardian before booking. This page is independent and is not endorsed by Anthropic, OpenAI, Google, Microsoft, or AWS.</p>
+    </div>
+  </section>
+
+  <section class="record-wrap" id="record">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Your record</p>
+        <h2>Finish the course. Print your proof.</h2>
+        <p>Mark all six lessons done and pass all six quizzes. That unlocks a printable course record with your name on it. It is a personal record, not an official certificate.</p>
+      </div>
+
+      <div class="record" id="record-card">
+        <div class="record-grid">
+          <div>
+            <p class="eyebrow" id="record-eyebrow">In progress</p>
+            <h2 id="record-title">Your AI 101 course record</h2>
+            <p id="record-copy">Finish all six lessons and pass every quiz to unlock your record.</p>
+            <div class="record-progress"><div class="record-fill" id="record-fill"></div></div>
+            <div class="record-stats">
+              <div class="stat"><b id="stat-lessons">0/6</b><span>Lessons done</span></div>
+              <div class="stat"><b id="stat-quizzes">0/6</b><span>Quizzes passed</span></div>
+              <div class="stat"><b id="stat-pct">0%</b><span>Total</span></div>
+            </div>
+            <div class="name-row">
+              <label for="learner-name">Name on record</label>
+              <input id="learner-name" type="text" maxlength="60" placeholder="Type your name" autocomplete="name">
+            </div>
+            <div class="record-actions">
+              <button class="btn dark" id="print-record" type="button" disabled>Print / save as PDF</button>
+              <button class="reset-btn" id="reset-progress" type="button">Reset my progress</button>
+            </div>
+            <p class="fineprint">Progress is saved in this browser only. This record is not an official credential from Anthropic, OpenAI, Google, Microsoft, or AWS.</p>
+          </div>
+          <div class="seal">
+            <div class="seal-mark" id="seal-mark">A+</div>
+            <b id="seal-title">Record locked</b>
+            <span id="seal-copy">Pass all six quizzes and mark every lesson done.</span>
+            <small id="seal-date"></small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>AI 101 · built by AI desk. Plain words, real proof.</span>
+    <span><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
 <script>
-document.querySelectorAll("button.copy").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    var el = document.getElementById(btn.getAttribute("data-copy"));
-    var text = el ? el.innerText : "";
-    navigator.clipboard.writeText(text).then(function () {
-      var old = btn.textContent;
-      btn.classList.add("done");
-      btn.textContent = "Copied";
-      setTimeout(function () {
-        btn.classList.remove("done");
-        btn.textContent = old;
-      }, 1200);
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "ai101-progress-v2";
+  var PASS_MARK = 2; // 2 of 3 correct passes a quiz
+  var MODULE_COUNT = 6;
+
+  var QUIZZES = {
+    1: [
+      { q: "What is a large language model doing when it writes an answer?",
+        options: ["Looking up a saved answer on the internet", "Predicting likely words from patterns it learned", "Thinking like a person with feelings"],
+        answer: 1,
+        why: "It predicts likely next words from patterns. It may sound smart, but it is not automatically checking facts." },
+      { q: "Why can AI sound confident and still be wrong?",
+        options: ["It is trying to trick you", "Sounding clear and fluent is not proof", "It only works at night"],
+        answer: 1,
+        why: "Clear, confident sentences are easy for AI to produce. That does not make them true." },
+      { q: "Who is responsible for the final choice?",
+        options: ["The AI", "Your teacher", "You"],
+        answer: 2,
+        why: "AI can draft, check, and suggest. You decide what is true, safe, and ready to send." }
+    ],
+    2: [
+      { q: "Which prompt will usually get the best result?",
+        options: ["Write something about AI", "Write a 5-bullet summary of these notes for a classmate who missed class", "Be smart"],
+        answer: 1,
+        why: "It names the goal, the format, the length, and the audience." },
+      { q: "The first answer is too long and too formal. What is the best next step?",
+        options: ["Start over and hope for luck", "Ask for the same thing shorter and more casual", "Add your password so it knows who you are"],
+        answer: 1,
+        why: "Good prompts are a conversation. Tell AI exactly what to change." },
+      { q: "What should you leave out of a prompt?",
+        options: ["Your goal", "Your notes", "Passwords and private info"],
+        answer: 2,
+        why: "Never paste passwords, card numbers, IDs, or private data into an AI chat." }
+    ],
+    3: [
+      { q: "AI gives you a book title and author for your essay. What do you do first?",
+        options: ["Cite it, because it sounds real", "Search for the book in a library or trusted database", "Ask AI if it is sure"],
+        answer: 1,
+        why: "AI can invent books and citations that sound real. Check the real source." },
+      { q: "Which task needs a careful fact-check before you trust it?",
+        options: ["A silly poem about your cat", "A date and number in a history essay", "A list of three game ideas"],
+        answer: 1,
+        why: "Names, dates, and numbers are where confident mistakes hide." },
+      { q: "Which rule is best?",
+        options: ["No proof, no done", "If it is fast, it is true", "Longer answers are more accurate"],
+        answer: 0,
+        why: "Ask for proof: a source, a test, a file, or a number you can check." }
+    ],
+    4: [
+      { q: "What is a smart way to use AI for school?",
+        options: ["Copy an essay and turn it in", "Ask it to quiz you one question at a time", "Paste a classmate's private info"],
+        answer: 1,
+        why: "Practice and feedback help you learn. Follow your school's AI rules too." },
+      { q: "Which everyday job is a good fit for AI?",
+        options: ["Deciding whether to spend money", "Drafting a weekday morning checklist from your real schedule", "Sending a personal message without your review"],
+        answer: 1,
+        why: "AI is good at first drafts and plans. You still decide what matters and what gets sent." },
+      { q: "You want to study for a test. What should you give AI?",
+        options: ["Nothing, it already knows your class", "Your notes and a deadline", "Your bank details"],
+        answer: 1,
+        why: "Real notes and real limits give you useful help. Private info stays out." }
+    ],
+    5: [
+      { q: "What is an AI workflow?",
+        options: ["A repeated job broken into clear steps, with checks", "A single magic prompt that never fails", "A new phone"],
+        answer: 0,
+        why: "A workflow is a repeatable set of steps: input, action, output, and check." },
+      { q: "Which action needs your explicit okay first?",
+        options: ["Drafting a video outline", "Turning on ads or paying for something", "Fixing a typo in a paragraph"],
+        answer: 1,
+        why: "Drafts are safe to try. Money, ads, and publishing stay in your hands." },
+      { q: "You want to automate a chore. What is the best start?",
+        options: ["Automate everything at once", "Pick one small repeated job, try it once, and check the result", "Give the AI your passwords"],
+        answer: 1,
+        why: "Small steps with checks are easier to verify and fix." }
+    ],
+    6: [
+      { q: "What is the difference between a completion badge and a certification?",
+        options: ["Nothing, they are the same", "A completion badge shows you finished a course; a certification is usually a proctored exam", "A badge is always paid"],
+        answer: 1,
+        why: "Completion badges and certificates of completion are not the same as a formal certification exam." },
+      { q: "Before paying for an AI exam, what should you check?",
+        options: ["The official page for price, age rules, and current requirements", "A random video from 2023", "Whether your friends think it looks cool"],
+        answer: 0,
+        why: "Prices, exam names, and eligibility rules change. Always check the official page." },
+      { q: "Who approves turning on ads, paying, or publishing?",
+        options: ["AI", "You, and a parent or guardian for payment", "Anyone in the chat"],
+        answer: 1,
+        why: "AI drafts and suggests. You keep control of money, ads, and anything public." }
+    ]
+  };
+
+  function loadState() {
+    var fallback = { lessons: {}, quizzes: {}, name: "", completedAt: "" };
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return {
+        lessons: parsed && parsed.lessons ? parsed.lessons : {},
+        quizzes: parsed && parsed.quizzes ? parsed.quizzes : {},
+        name: parsed && typeof parsed.name === "string" ? parsed.name : "",
+        completedAt: parsed && typeof parsed.completedAt === "string" ? parsed.completedAt : ""
+      };
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  var state = loadState();
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+  }
+
+  function doneLessons() {
+    var n = 0;
+    for (var i = 1; i <= MODULE_COUNT; i++) if (state.lessons[i]) n++;
+    return n;
+  }
+  function passedQuizzes() {
+    var n = 0;
+    for (var i = 1; i <= MODULE_COUNT; i++) if (state.quizzes[i] && state.quizzes[i].passed) n++;
+    return n;
+  }
+
+  function renderQuiz(id) {
+    var host = document.querySelector('.quiz[data-quiz="' + id + '"]');
+    if (!host) return;
+    var questions = QUIZZES[id] || [];
+    var html = '<p class="quiz-title">Quick check: lesson ' + id + '</p>' +
+      '<p class="quiz-note">Pick one answer per question. Get 2 of 3 right to pass. You can retry.</p>';
+    questions.forEach(function (item, qi) {
+      html += '<fieldset class="q" data-q="' + qi + '"><legend>' + (qi + 1) + '. ' + escapeHtml(item.q) + '</legend>';
+      item.options.forEach(function (opt, oi) {
+        html += '<label class="opt"><input type="radio" name="q-' + id + '-' + qi + '" value="' + oi + '"><span>' + escapeHtml(opt) + '</span></label>';
+      });
+      html += '<div class="q-feedback" aria-live="polite"></div></fieldset>';
     });
+    html += '<div class="quiz-actions"><button class="btn dark small quiz-check" type="button" data-quiz-btn="' + id + '">Check my answers</button><span class="quiz-result" aria-live="polite"></span></div>';
+    host.innerHTML = html;
+  }
+
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+
+  function renderAllQuizzes() {
+    for (var i = 1; i <= MODULE_COUNT; i++) renderQuiz(i);
+  }
+
+  function markQuizVisual(id) {
+    var record = state.quizzes[id];
+    var host = document.querySelector('.quiz[data-quiz="' + id + '"]');
+    if (!host) return;
+    var result = host.querySelector(".quiz-result");
+    if (record && record.passed) {
+      if (result) {
+        result.textContent = "Passed · " + record.score + "/3";
+        result.className = "quiz-result pass";
+      }
+      var btn = host.querySelector(".quiz-check");
+      if (btn) btn.textContent = "Check again";
+    }
+  }
+
+  function checkQuiz(id) {
+    var host = document.querySelector('.quiz[data-quiz="' + id + '"]');
+    if (!host) return;
+    var questions = QUIZZES[id] || [];
+    var score = 0;
+    var allAnswered = true;
+
+    questions.forEach(function (item, qi) {
+      var field = host.querySelector('.q[data-q="' + qi + '"]');
+      var chosen = field.querySelector('input[type="radio"]:checked');
+      var feedback = field.querySelector(".q-feedback");
+      var opts = field.querySelectorAll(".opt");
+      opts.forEach(function (opt) { opt.classList.remove("correct", "wrong"); });
+      if (!chosen) { allAnswered = false; return; }
+      var picked = parseInt(chosen.value, 10);
+      var correct = picked === item.answer;
+      if (correct) score++;
+      opts[item.answer].classList.add("correct");
+      if (!correct) opts[picked].classList.add("wrong");
+      feedback.className = "q-feedback show " + (correct ? "ok" : "no");
+      feedback.textContent = (correct ? "Correct. " : "Not quite. ") + item.why;
+    });
+
+    var result = host.querySelector(".quiz-result");
+    if (!allAnswered) {
+      result.textContent = "Answer all 3 questions first.";
+      result.className = "quiz-result fail";
+      return;
+    }
+
+    var passed = score >= PASS_MARK;
+    var previous = state.quizzes[id];
+    var keepPassed = passed || (previous && previous.passed);
+    state.quizzes[id] = { passed: keepPassed, score: passed ? score : (previous && previous.passed ? previous.score : score) };
+    saveState();
+    result.textContent = passed ? ("Passed · " + score + "/3") : ("Score: " + score + "/3. Try again: you need 2 right.");
+    result.className = "quiz-result " + (passed ? "pass" : "fail");
+    var btn = host.querySelector(".quiz-check");
+    if (btn) btn.textContent = "Check again";
+    updateUI();
+  }
+
+  function completed() {
+    return doneLessons() === MODULE_COUNT && passedQuizzes() === MODULE_COUNT;
+  }
+
+  function updateUI() {
+    var dl = doneLessons();
+    var pq = passedQuizzes();
+    var pct = Math.round(((dl + pq) / (MODULE_COUNT * 2)) * 100);
+    var isDone = completed();
+
+    var miniFill = document.getElementById("mini-fill");
+    var miniPct = document.getElementById("mini-pct");
+    if (miniFill) miniFill.style.width = pct + "%";
+    if (miniPct) miniPct.textContent = pct + "%";
+
+    for (var i = 1; i <= MODULE_COUNT; i++) {
+      var status = document.querySelector('.status[data-status="' + i + '"]');
+      var lessonDone = !!state.lessons[i];
+      var quizDone = !!(state.quizzes[i] && state.quizzes[i].passed);
+      if (status) {
+        status.className = "status";
+        if (lessonDone && quizDone) { status.textContent = "Complete"; status.classList.add("done"); }
+        else if (lessonDone || quizDone) { status.textContent = quizDone ? "Quiz passed" : "Lesson done"; status.classList.add("partial"); }
+        else { status.textContent = "Not started"; }
+      }
+      var btn = document.querySelector('.mark-btn[data-done="' + i + '"]');
+      if (btn) {
+        btn.classList.toggle("on", lessonDone);
+        btn.textContent = lessonDone ? "Lesson done ✓" : "Mark lesson done";
+        btn.setAttribute("aria-pressed", lessonDone ? "true" : "false");
+      }
+      markQuizVisual(i);
+    }
+
+    var fill = document.getElementById("record-fill");
+    var statL = document.getElementById("stat-lessons");
+    var statQ = document.getElementById("stat-quizzes");
+    var statP = document.getElementById("stat-pct");
+    if (fill) fill.style.width = pct + "%";
+    if (statL) statL.textContent = dl + "/" + MODULE_COUNT;
+    if (statQ) statQ.textContent = pq + "/" + MODULE_COUNT;
+    if (statP) statP.textContent = pct + "%";
+
+    var card = document.getElementById("record-card");
+    var title = document.getElementById("record-title");
+    var eyebrow = document.getElementById("record-eyebrow");
+    var copy = document.getElementById("record-copy");
+    var sealTitle = document.getElementById("seal-title");
+    var sealCopy = document.getElementById("seal-copy");
+    var sealDate = document.getElementById("seal-date");
+    var printBtn = document.getElementById("print-record");
+    var nameInput = document.getElementById("learner-name");
+
+    if (isDone) {
+      if (!state.completedAt) {
+        var now = new Date();
+        var month = String(now.getMonth() + 1).padStart(2, "0");
+        var day = String(now.getDate()).padStart(2, "0");
+        state.completedAt = now.getFullYear() + "-" + month + "-" + day;
+        saveState();
+      }
+      var displayName = (state.name || "").trim();
+      if (card) card.classList.add("complete");
+      if (eyebrow) eyebrow.textContent = "Course complete";
+      if (title) title.textContent = displayName ? (displayName + " finished AI 101") : "You finished AI 101";
+      if (copy) copy.textContent = "All six lessons are marked done and all six quizzes are passed. Print this record or save it as a PDF.";
+      if (sealTitle) sealTitle.textContent = "AI 101 complete";
+      if (sealCopy) sealCopy.textContent = "Six lessons · six quizzes passed";
+      if (sealDate) sealDate.textContent = "Completed " + formatDate(state.completedAt);
+      if (printBtn) printBtn.disabled = false;
+    } else {
+      if (card) card.classList.remove("complete");
+      if (eyebrow) eyebrow.textContent = "In progress";
+      if (title) title.textContent = "Your AI 101 course record";
+      if (copy) copy.textContent = "Finish all six lessons and pass every quiz to unlock your record. You are at " + pct + "%.";
+      if (sealTitle) sealTitle.textContent = "Record locked";
+      if (sealCopy) sealCopy.textContent = dl + " of 6 lessons done · " + pq + " of 6 quizzes passed.";
+      if (sealDate) sealDate.textContent = "";
+      if (printBtn) printBtn.disabled = true;
+    }
+
+    if (nameInput && nameInput.value !== (state.name || "")) nameInput.value = state.name || "";
+  }
+
+  function formatDate(iso) {
+    try {
+      var parts = iso.split("-");
+      var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    } catch (e) { return iso; }
+  }
+
+  document.addEventListener("click", function (event) {
+    var markBtn = event.target.closest(".mark-btn");
+    if (markBtn) {
+      var id = markBtn.getAttribute("data-done");
+      state.lessons[id] = !state.lessons[id];
+      if (!state.lessons[id]) delete state.lessons[id];
+      saveState();
+      updateUI();
+      return;
+    }
+    var checkBtn = event.target.closest(".quiz-check");
+    if (checkBtn) {
+      checkQuiz(checkBtn.getAttribute("data-quiz-btn"));
+      return;
+    }
+    var filterBtn = event.target.closest(".filter-btn");
+    if (filterBtn) {
+      var filter = filterBtn.getAttribute("data-filter");
+      document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.toggle("active", b === filterBtn); });
+      document.querySelectorAll(".cert").forEach(function (card) {
+        card.classList.toggle("hidden", filter !== "all" && card.getAttribute("data-type") !== filter);
+      });
+      return;
+    }
+    if (event.target && event.target.id === "print-record") {
+      if (completed()) window.print();
+      return;
+    }
+    if (event.target && event.target.id === "reset-progress") {
+      var ok = window.confirm("Reset all lessons, quiz scores, and your name on this browser?");
+      if (!ok) return;
+      state = { lessons: {}, quizzes: {}, name: "", completedAt: "" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderAllQuizzes();
+      updateUI();
+      return;
+    }
   });
-});
+
+  document.addEventListener("input", function (event) {
+    if (event.target && event.target.id === "learner-name") {
+      state.name = event.target.value.slice(0, 60);
+      saveState();
+      if (completed()) updateUI();
+    }
+  });
+
+  renderAllQuizzes();
+  updateUI();
+})();
 </script>
 </body>
 </html>
