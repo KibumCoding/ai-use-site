@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use AI. Keep the call.</title>
+<meta name="description" content="How to use AI so school, games, videos, and chores move, while you keep fun, money, and publish.">
+<style>
+  :root {
+    --bg: #101310;
+    --bg2: #181c18;
+    --paper: #f3ecdc;
+    --ink: #161814;
+    --muted: #5c6158;
+    --line: #d9d0bc;
+    --amber: #e59a00;
+    --green: #2f6b45;
+    --bad: #8c3a2f;
+    --card: #fffaf1;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--paper);
+    font: 18px/1.45 ui-sans-serif, system-ui, sans-serif;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0 8px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #c8c2b2;
+  }
+  header.top nav { display: flex; gap: 16px; }
+  header.top a { text-decoration: none; }
+  header.top a:hover { color: white; }
+  .hero { padding: 28px 0 18px; }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-weight: 500;
+    font-size: clamp(40px, 7vw, 68px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+  }
+  .lede { font-size: 20px; max-width: 38rem; color: #e7e1d4; margin: 0 0 22px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .pill {
+    background: var(--amber);
+    color: #1b1400;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 999px;
+  }
+  .pill.ghost {
+    background: transparent;
+    color: var(--paper);
+    border: 1px solid #3c423c;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    header.top nav { display: none; }
+  }
+  .panel {
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+  }
+  .panel h2, .block h2, .paper h2 {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    font-size: 28px;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .panel ul, .paper ul { margin: 8px 0 0; padding-left: 18px; }
+  .panel li, .paper li { margin: 6px 0; }
+  .mark { color: var(--green); font-weight: 700; }
+  .stop { color: var(--bad); font-weight: 700; }
+  section { padding: 10px 0 22px; }
+  .paper {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 22px 20px;
+  }
+  .jobs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  @media (max-width: 700px) { .jobs { grid-template-columns: 1fr 1fr; } }
+  .job {
+    background: white;
+    border-radius: 14px;
+    padding: 12px;
+    min-height: 108px;
+  }
+  .job b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .job span { color: var(--muted); font-size: 15px; }
+  pre {
+    background: #171a17;
+    color: #f3ecdc;
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+    overflow: auto;
+    font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: pre-wrap;
+    margin: 12px 0;
+  }
+  button.copy {
+    background: var(--ink);
+    color: var(--paper);
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button.copy.done { background: var(--green); }
+  .cards { display: grid; gap: 10px; }
+  .card {
+    display: grid;
+    grid-template-columns: 120px 1fr 1fr;
+    gap: 10px;
+    background: white;
+    border-radius: 14px;
+    padding: 12px;
+  }
+  @media (max-width: 700px) { .card { grid-template-columns: 1fr; } }
+  .card b { font-size: 16px; }
+  .card p { margin: 0; font-size: 15px; }
+  .tag { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .day { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 700px) { .day { grid-template-columns: 1fr; } }
+  .step { background: var(--bg2); border-radius: 16px; padding: 14px; }
+  .step em { font-style: normal; color: var(--amber); font-weight: 800; }
+  footer { color: #9a9588; font-size: 14px; padding: 8px 0 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>AI desk</div>
+    <nav>
+      <a href="#rule">The rule</a>
+      <a href="#say">What to say</a>
+      <a href="#day">Your day</a>
+      <a href="#life">Life</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>AI does the repeat work. You keep the call.</h1>
+    <p class="lede">Use it on school, Roblox, videos, ads, and chores. It drafts, looks things up, checks, and repeats. You still decide fun, money, and publish.</p>
+    <div class="row">
+      <a class="pill" href="#say">Copy the prompt</a>
+      <a class="pill ghost" href="#life">See the day</a>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <p class="kicker">Hand this over</p>
+        <ul>
+          <li>A list of ideas from notes you already have</li>
+          <li>One bug, one draft fix, one test</li>
+          <li>A playtest checklist a script can run</li>
+          <li>Three ads, left paused</li>
+          <li>A homework quiz, a packed tomorrow list</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <p class="kicker">Keep this</p>
+        <ul>
+          <li><span class="mark">Fun.</span> Play the first minute yourself.</li>
+          <li><span class="mark">Money.</span> Ads stay off until you turn them on.</li>
+          <li><span class="mark">Publish.</span> You hit go, send, or pay.</li>
+          <li><span class="stop">No proof, no done.</span> A file, a number, or a test.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="rule">
+    <div class="paper">
+      <p class="kicker">The rule that beats most people</p>
+      <h2>Most people ask once and trust the tone. You ask for proof.</h2>
+      <div class="jobs">
+        <div class="job"><b>1. Draft</b><span>Write the fix, the hook, the ad, the list.</span></div>
+        <div class="job"><b>2. Look up</b><span>Read the real file or page you give it.</span></div>
+        <div class="job"><b>3. Check</b><span>Run the test. Name what failed.</span></div>
+        <div class="job"><b>4. Repeat</b><span>Same job tomorrow. One line in the log.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="say">
+    <h2 style="font-family: Georgia, serif; font-weight: 500; font-size: 36px; letter-spacing: -0.03em; margin: 0 0 8px;">What to say</h2>
+    <p class="lede">Fill the blanks. One job. Real stuff. No publish.</p>
+    <pre id="base">Job: &lt;one job&gt;
+Stuff: &lt;the real error, notes, or page&gt;
+Do: draft only. Do not publish, pay, or send.
+Done when: you show proof (a file, a number, or a test).
+I will check: &lt;fun, money, or send&gt;</pre>
+    <button class="copy" data-copy="base">Copy the blank</button>
+
+    <div class="paper" style="margin-top: 16px;">
+      <p class="kicker">Bug</p>
+      <pre id="bug">Job: draft one fix for this error.
+Stuff: Players fall through the floor at spawn. Error: [paste]. Script: [paste].
+Do: one fix only. Do not publish.
+Done when: you name the one playtest that proves the floor holds.
+I will check: I play that spawn once.</pre>
+      <button class="copy" data-copy="bug">Copy bug prompt</button>
+
+      <p class="kicker" style="margin-top: 18px;">Ideas</p>
+      <pre id="ideas">Job: give me 5 game twists.
+Stuff: [paste the chart note or last game].
+Do: score each one. Already popular? Can I test it today? Can a kid say it in one line?
+Done when: you rank them and kill the weak ones.
+I will check: I circle one.</pre>
+      <button class="copy" data-copy="ideas">Copy idea prompt</button>
+
+      <p class="kicker" style="margin-top: 18px;">Ads</p>
+      <pre id="ads">Job: write 3 ads.
+Stuff: [who it is for, the offer, the one fact that is true].
+Do: leave them paused. Do not turn spend on. Do not edit a live winner.
+Done when: each ad has a headline and a first line.
+I will check: I pick one. It stays off until I say on.</pre>
+      <button class="copy" data-copy="ads">Copy ad prompt</button>
+
+      <p class="kicker" style="margin-top: 18px;">School</p>
+      <pre id="school">Job: quiz me on this.
+Stuff: [paste the notes or the page].
+Do: one question at a time. After I answer, say right or wrong and the line I missed.
+Done when: we finish 8 questions.
+I will check: I write the final answer myself.</pre>
+      <button class="copy" data-copy="school">Copy school prompt</button>
+    </div>
+  </section>
+
+  <section id="day">
+    <h2 style="font-family: Georgia, serif; font-weight: 500; font-size: 36px; letter-spacing: -0.03em;">About 20 minutes</h2>
+    <div class="day">
+      <div class="step"><em>3 min.</em><p>AI brings 5 options from notes you already have. You circle one.</p></div>
+      <div class="step"><em>AI works.</em><p>It writes the draft and the check. You do not type the code or the ad.</p></div>
+      <div class="step"><em>5 min.</em><p>You play the first minute, or you say the ad stays off. Then one log line.</p></div>
+    </div>
+  </section>
+
+  <section id="life">
+    <div class="paper">
+      <p class="kicker">Everyday life</p>
+      <h2>Same split, every area.</h2>
+      <div class="cards">
+        <div class="card">
+          <b>School</b>
+          <p><span class="tag">AI</span><br>Quiz, outline, find the hole in your answer.</p>
+          <p><span class="tag">You</span><br>The words you turn in.</p>
+        </div>
+        <div class="card">
+          <b>Roblox</b>
+          <p><span class="tag">AI</span><br>Ideas, one bug fix, a checklist playtest.</p>
+          <p><span class="tag">You</span><br>Is the first minute fun. Then publish.</p>
+        </div>
+        <div class="card">
+          <b>Videos</b>
+          <p><span class="tag">AI</span><br>Hook line, shot list, caption words.</p>
+          <p><span class="tag">You</span><br>Yes before a render or an upload.</p>
+        </div>
+        <div class="card">
+          <b>Ads</b>
+          <p><span class="tag">AI</span><br>Three versions, paused.</p>
+          <p><span class="tag">You</span><br>Spend. Off around $90 if it did not pay.</p>
+        </div>
+        <div class="card">
+          <b>Chores</b>
+          <p><span class="tag">AI</span><br>Tomorrow list, a message draft, a packed bag list.</p>
+          <p><span class="tag">You</span><br>Send it. Passwords stay yours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <p class="kicker">Never hand these over</p>
+      <ul>
+        <li>Passwords, payments, and turning an ad on</li>
+        <li>Hitting publish or sending a message to a real person</li>
+        <li>Calling a game fun before you play it</li>
+        <li>A pile of ten fixes in one go</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>One job. Real notes. Proof. You keep fun, money, and publish.</footer>
+</div>
+<script>
+document.querySelectorAll("button.copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var el = document.getElementById(btn.getAttribute("data-copy"));
+    var text = el ? el.innerText : "";
+    navigator.clipboard.writeText(text).then(function () {
+      var old = btn.textContent;
+      btn.classList.add("done");
+      btn.textContent = "Copied";
+      setTimeout(function () {
+        btn.classList.remove("done");
+        btn.textContent = old;
+      }, 1200);
+    });
+  });
+});
+</script>
+</body>
+</html>
